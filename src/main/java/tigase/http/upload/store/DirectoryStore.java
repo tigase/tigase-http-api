@@ -89,9 +89,12 @@ public class DirectoryStore
 	@Override
 	public ReadableByteChannel getContent(BareJID uploader, String slotId, String filename) throws IOException {
 		Path slot = prepareSlotPath(uploader, slotId);
-		Path file = slot.resolve(filename);
+		Path file = slot.resolve(filename).normalize();
 
-		if (!Files.exists(file)) {
+		if (log.isLoggable(Level.FINEST))
+			log.finest("Reading file content content for " + uploader + "/" + slotId + "/" + filename + " to slot: " + slot + " with file path: " + file);
+
+		if (!Files.exists(file) || !file.startsWith(slot)) {
 			return null;
 		}
 
@@ -102,7 +105,12 @@ public class DirectoryStore
 	public void setContent(BareJID uploader, String slotId, String filename, long size, ReadableByteChannel source)
 			throws IOException {
 		Path slot = prepareSlotPath(uploader, slotId);
-		Path file = slot.resolve(filename);
+		Path file = slot.resolve(filename).normalize();
+
+		if (log.isLoggable(Level.FINEST))
+			log.finest("Uploading file content content for " + uploader + "/" + slotId + "/" + filename + " to slot: " + slot + " with file path: " + file);
+
+		if (!file.startsWith(slot)) throw new IOException("Invalid filename");
 
 		Files.createDirectories(slot);
 
