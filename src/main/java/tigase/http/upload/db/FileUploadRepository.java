@@ -27,6 +27,7 @@ import tigase.xmpp.jid.JID;
 import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Created by andrzej on 07.08.2016.
@@ -130,9 +131,10 @@ public interface FileUploadRepository<DS extends DataSource>
 			this.timestamp = timestamp;
 		}
 
-		public boolean matches(String slotId, long filesize, String contentType) {
+		public boolean matches(String slotId, long filesize, String filename, String contentType) {
 			return (this.slotId.equals(slotId) && this.filesize == filesize) &&
-					(this.contentType == null || this.contentType.equals(contentType));
+					(this.contentType == null || this.contentType.equals(contentType)) &&
+					Objects.equals(this.filename, filename);
 		}
 
 		@Override

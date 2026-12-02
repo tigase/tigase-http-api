@@ -100,7 +100,7 @@ public class DummyFileUploadRepository
 		}
 
 		@Override
-		public boolean matches(String slotId, long filesize, String contentType) {
+		public boolean matches(String slotId, long filesize, String filename, String contentType) {
 			return this.slotId.equals(slotId);
 		}
 	}

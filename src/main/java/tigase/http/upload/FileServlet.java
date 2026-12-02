@@ -40,6 +40,7 @@ import java.nio.channels.FileChannel;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.WritableByteChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
@@ -101,6 +102,12 @@ public class FileServlet
 				return;
 			}
 
+			if (!Objects.equals(slot.filename, filename)) {
+				log.finest("File not found: uploader=" + uploader + ", slotId=" + slotId + ", filename=" + filename);
+				resp.sendError(404);
+				return;
+			}
+
 			WritableByteChannel outChannel = Channels.newChannel(resp.getOutputStream());
 			try (ReadableByteChannel inChannel = context.store.getContent(slot.uploader, slot.slotId, filename)) {
 				if (inChannel == null) {
@@ -154,6 +161,12 @@ public class FileServlet
 			FileUploadRepository.Slot slot = context.repo.getSlot(uploader, slotId);
 			if (slot == null) {
 				log.finest("Slot not found: uploader=" + uploader + ", slotId=" + slotId);
+				resp.sendError(404);
+				return;
+			}
+
+			if (!Objects.equals(slot.filename, filename)) {
+				log.finest("File not found: uploader=" + uploader + ", slotId=" + slotId + ", filename=" + filename);
 				resp.sendError(404);
 				return;
 			}
@@ -214,7 +227,11 @@ public class FileServlet
 
 			FileUploadRepository.Slot slot = context.repo.getSlot(uploader, slotId);
 
-			if (slot != null && slot.matches(slotId, fileSize, contentType)) {
+			if (log.isLoggable(Level.FINEST)) {
+				log.log(Level.FINEST, "Request upload for slot: " + slotId + " from " + uploader + " with " + fileSize + " bytes and " + contentType + " :: slot: " + slot);
+			}
+
+			if (slot != null && slot.matches(slotId, fileSize, filename, contentType)) {
 				ReadableByteChannel inChannel = Channels.newChannel(req.getInputStream());
 				context.store.setContent(uploader, slotId, filename, fileSize, inChannel);
 
