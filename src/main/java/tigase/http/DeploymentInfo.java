@@ -139,4 +139,15 @@ public class DeploymentInfo {
 		return this;
 	}
 
+	@Override
+	public String toString() {
+		final StringBuilder sb = new StringBuilder("DeploymentInfo{");
+		sb.append("name='").append(name).append('\'');
+		sb.append(", contextPath='").append(getContextPath()).append('\'');
+		sb.append(", description='").append(description).append('\'');
+		sb.append(", globalErrorPage='").append(getGlobalErrorPage()).append('\'');
+		sb.append(", servlets=").append(getServlets());
+		sb.append('}');
+		return sb.toString();
+	}
 }
