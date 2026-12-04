@@ -1120,7 +1120,7 @@ public class JaxRsRequestHandler
 			if (asyncResponse != null) {
 				asyncResponse.resume(ex);
 			}
-			log.log(Level.WARNING, "Exception while processing request", ex);
+			log.log(Level.FINER, "Exception while processing request", ex);
 			throw ex;
 		}
 	}
