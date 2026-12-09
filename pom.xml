@@ -20,6 +20,9 @@
         
         <guide_name>Tigase_HTTP-API</guide_name>
         <documentation_phases.all_converters>generate-resources</documentation_phases.all_converters>
+
+        <scm_repo_base>https://github.com/tigase</scm_repo_base>
+        <scm_repo_server_base>https://github.com/tigase</scm_repo_server_base>
     </properties>
 
     <artifactId>tigase-http-api</artifactId>
