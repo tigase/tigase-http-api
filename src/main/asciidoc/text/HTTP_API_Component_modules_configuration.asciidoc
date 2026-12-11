@@ -39,6 +39,8 @@ Instead, you should use ad-hocs available on the REST module JID to:
 
 TIP: If you have Admin UI enabled, you may log in using admin credentials to this UI and when you select `CONFIGURATION` section on the left sidebar, it will expand and allow you to execute any of those ad-hoc commands mentioned above.
 
+NOTE: It's possible (for example for bootstrap configuration) to specify HTTP API-KEY as environment variable named `HTTP_API_KEY_BOOTSTRAP` - api-key set like that will be used only if there is no API-KEY configured via rest module management ("Add API key" command)
+
 Requests made to the HTTP service must conclude with one of the API keys defined using ad-hoc commands: `http://localhost:8080/rest/adhoc/sess-man@domain.com?api-key=test1`
 
 NOTE: It's possible (for example for bootstrap configuration) to specify HTTP API-KEY as environment variable named `HTTP_API_KEY_BOOTSTRAP` - api-key set like that will be used only if there is no API-KEY configured via rest module management ("Add API key" command)

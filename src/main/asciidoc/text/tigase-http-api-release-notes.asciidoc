@@ -1,6 +1,9 @@
 = Tigase HTTP-API Release Notes
 :author: Wojciech Kapcia
 
-Welcome to Tigase HTTP-API 2.2.0! This is a feature release for with a number of fixes and updates.
+Welcome to Tigase HTTP-API 2.5.0! This is a feature release for with a number of fixes and updates.
 
-include::tigase-http-api-current.asciidoc[leveloffset=+1]
+include::release-notes/current.asciidoc[leveloffset=+1]
+include::release-notes/2.4.asciidoc[leveloffset=+1]
+include::release-notes/2.3.asciidoc[leveloffset=+1]
+include::release-notes/2.2.asciidoc[leveloffset=+1]

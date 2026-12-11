@@ -1,0 +1,8 @@
+= Tigase HTTP-API 2.3.0 Release Notes
+:author: Wojciech Kapcia
+:date: 2022-02-08
+
+* Switch from jtds to MS own jdbc driver; #serverdist-12
+* Adjust log levels; #server-1115
+* Bump postgresql from 9.4.1207 to 42.3.7
+* Fix build under JDK17

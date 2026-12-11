@@ -1,0 +1,41 @@
+= Tigase HTTP-API 2.4.0 Release Notes
+:author: Wojciech Kapcia
+:date: 2022-02-08
+
+* Add simple rest endpoint returning list of VHost on the installation; #k8s-26
+* Allowed storage of unicode chars in uploaded files filenames #http-125
+* Add information if the VHost is the "default-virtual-host" of the installation; #k8s-26
+* Added support for easier retrieval and setting user as vhost admin #http-127
+* Fixed NPE caused by ad-hoc response with no fields or no data form #129
+* Added delayed listening on HTTP port until startup completes #130
+* Exposed account status value in endpoint to retrieve user details #131
+* Exposed account status value in endpoint to modify user details #131
+* Initial refactoring and implementation of a subset of JAX-RS specification for REST API #http-122
+* Added jte as a template engine and replaced goovy template for "index" with jte version #http-122
+* Restored support for REST API groovy handlers and templates #122
+* Reworked Admin UI to use jte instead of Groovy #122
+* Reworked web setup to use jte.gg, JAX-RS, and Bootstrap 5 #http-122
+* Added parameter validation for JAX-RS and user management REST API #http-122
+* Added REST API for setting user avatar #http-122
+* Initial work on dashboard #132
+* Fixed incorrect redirection after authentication in dashboard #132
+* Fixed link from index page to Dashboard #132
+* Fixed issue with loading template files #132
+* Added generation of QR codes for passwordless login #133
+* Fixed Setup module startup with default Tigase XMPP Server configuration file #134
+* Fixed NPE when accesing pages when running using JRE #135
+* Fixed possible startup failure when `http` user is missing #136
+* Fixed issue with HostMetaServlet startup #138
+* Fixed issue with detecting server name and server port for generation of links and redirections #122
+* Added error message when authentication for dashboard fails #132
+* Fixed dashboard layout issues with large no. of pages in pagination #132
+* Fixed issue with configuring VHost using Admin UI #140
+* Add support for environment variables in setup; #tigase/_server/tigase-http-api#142 #142
+* Add missing finished template; add required tag to some fields; #tigase/_server/tigase-http-api#142 #142
+* Improve sidebar (setup/admin) layout; #tigase/_server/tigase-http-api#142 #142
+* Fix issue with setup config not being saved; #tigase/_server/tigase-http-api#145 #145
+* Add possibility to set initial API-KEY via environment variable (`HTTP_API_KEY_BOOTSTRAP`); It's only used where there is no other API-KEY configured; #tigase/_server/tigase-http-api#97; #97
+* Add notice to the web-setup that database installation can take some time; #tigase/_server/tigase-xmpp-server-docker#22; #22
+* Added support to copy token embedded in generated QR code #148
+* Fixed issue with logs flood with "sendResponseHeaders: rCode =" #146
+

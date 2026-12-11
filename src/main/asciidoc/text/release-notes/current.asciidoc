@@ -1,0 +1,75 @@
+= Tigase HTTP-API 2.5.0 Release Notes
+:author: Wojciech Kapcia
+:date: 2022-02-08
+
+== Major Changes
+
+* Add modern Dashboard to manage the installation and make it the default view
+* Switched to Jetty by default, added deprecation warnings, updated documentation #149
+* Included S3 support for HTTP File Upload component with replaced S3 client implementation #169
+
+== All Changes
+
+* Add possibility to configure default virtual domain in WebSetup via environment variable (ex. in docker compose with multiple server instances)
+* Disconnect user when changing password or generating new auth token in Dashboard; #tigase/_server/tigase-http-api#147 #147
+* Added missing `type` attribute to HTTP Upload component disco#info response form FORM_TYPE field #144
+* Added deprecation warning for JavaStandaloneHttpServer #149
+* Added missing features to HTTP component #115
+* Fix issue with user creation in dashboard without providing password #tigase/_server/tigase-http-api#153 #153
+* Better icon for active users in dashboard
+* Enable account when generating QR code and updating password from dashboard.
+* Added logout of active user sessions on user removal #159
+* Adjusted logout to not recreate user #159
+* Fix upload expiration task configuration; #tigase/_server/tigase-http-api#160
+* [Dashboard] Force lowercase localparts when creating users (#161) #tigase/_server/tigase-http-api#161
+* Fix displaying configured value in ad-hoc forms in admin-web-ui #tigase/_server/tigase-http-api#158 #158
+* Fix displaying multiline text field values in ad-hoc forms in admin-web-ui #tigase/_server/tigase-http-api#152 #152
+* Added support for role based security access to dashboard Customers/atom#59
+* Make jid and password on dashboard login form required Customers/atom#59
+* Add user to user repository to invalidate incorrect value of cached user id Customers/atom#59
+* Bump groovy eclipse batch dependency to be able to use latest groovy and java; fix compilation issues due to incorrect jte scripts; #tigase/_server/tigase-http-api#164 #164
+* Add functionality to dashboard to set account expiration time (either during account creation or afterwards); requires `'account-expiration-service'` bean enabled; atom#184
+* Fix template wording and add current expiration time to it; atom#184
+* Switch to using simpler method of generating jte templates
+* Fix template wording and add current expiration time to it; atom#184
+* Fix displaying account expiration form (set minimum to "0", better handling of overflow); atom#184
+* Improve handling of incorrect and empty values; atom#184
+* Slightly improve CSS to improve rendering inptut label in forms; atom#184
+* Improving error handing in dashboard #155
+* Improve validation and add regex validation for username in user creation form #156
+* Added possibility to override styling of dashboard #165
+* Fixed NPE when custom assets path is not set #165
+* Improve debug logs (trim too long entries and add ones with timeout information); #tigase/_server/tigase-http-api#167
+* Add workaround for async handling of requests; #tigase/_server/tigase-http-api#167 #167
+* Bump jetty version to latest bugfix/security update; #tigase/_server/tigase-http-api#167 #167
+* Improve debug logs (trim too long entries and add ones with timeout information); #tigase/_server/tigase-http-api#167
+* Use Java for trimming because groovy is weird and throws random, nonsensical errors…; #tigase-private/tigase-licenceserver#65
+* Added support for user registration #166
+* Added support for password reset in dashboard #166
+* Added support for self-service in dashboard (manage own account and accounts on managed domains) #166
+* Added support for managing domains using dashboard and serving static websites #166
+* Added support for configurable session timeout #154
+* Fixed error accessing Admin console when discovery request fails #168
+* Added error reporting to admin console #157
+* Added documentation for static page module #166
+* Initial work on configuring TURN details during setup #141
+* Added storing external services to database during setup #141
+* Fixed validation exception of optional query parameters
+* Added support for setting avatars from dashboard and support for managing default avatar pool Customers/atom#351
+* Add support for wildcard/regexp in our `@Path` implementation (#170)
+* Bump to Java 25 and adjust groovy version for compatibility #tigase/_server/tigase-xmpp-server-docker#24
+* Add documentation bits that were included in reST form: Add possibility to set initial API-KEY via environment variable (`HTTP_API_KEY_BOOTSTRAP`); It's only used where there is no other API-KEY configured; #tigase/_server/tigase-http-api#97; #97 Wojciech Kapcia 20/5/24, 18:06 87ec9aa2 Switched to Jetty by default, added deprecation warnings, updated documentation #149 Andrzej Wójcik 21/7/24, 13:37 a1e612ec Fix tdsl documentation examples. Wojciech Kapcia 1/10/24, 19:55 3ed4cafe
+* Add `LocalDate` deserializer
+* Add support for direct marshalling to JSON of Collections and Maps
+* Add support for marshalling records
+* Fix handling of request with wildcards mime-types
+* Add support for `X-Forwarded-Prefix` header; #tigase/_server/tigase-http-api#173 #173
+* Fix displaying database warning on selection in WebSetup; #tigase/_server/tigase-server#33
+* Set dashboard as default HTTP endpoint #171
+* Disable UI module by default tigase/_server/tigase-server#27
+* Added link to endpoints list in dashboard, moved "index" to /index, and fixed issue with method selection based on @Produces and Accepted header
+* Adding form based authentication for setup module #143
+* Fixed issue with expanding groups containing space in Admin UI tigase/_server/tigase-auditlog#7
+* Update lightweight AWS client to enable STS and IMDSv2 credentials support (ie. "instance role" credentials)
+* Improve handling of filenames in http uploads
+* Decrease logging for ValidationExceptions when handling requests
